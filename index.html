@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hruturaj Selar — Resume // CONSTRUCT ONLINE</title>
+<style>
+:root {
+  --green: #00ff41;
+  --green-dim: #00cc33;
+  --green-glow: rgba(0,255,65,.35);
+  --blue: #00b4d8;
+  --blue-glow: rgba(0,180,216,.3);
+  --bg: #0a0a0a;
+  --card: #111;
+  --card-border: #1a1a1a;
+  --text: #c8c8c8;
+  --text-bright: #e0e0e0;
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.5; overflow-x: hidden; position: relative; }
+a { color: var(--green); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--blue); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
+
+#rain { position: fixed; top:0; left:0; width:100%; height:100%; z-index: 0; pointer-events: none; opacity: .2; }
+
+.toolbar { position: fixed; top: 12px; right: 12px; z-index: 100; display: flex; gap: 8px; align-items: center; }
+.toolbar button { font-family: var(--mono); font-size: 11px; padding: 6px 14px; border: 1px solid var(--green-dim); background: rgba(0,255,65,.08); color: var(--green); cursor: pointer; border-radius: 3px; transition: all .25s; text-transform: uppercase; letter-spacing: .5px; }
+.toolbar button:hover { background: rgba(0,255,65,.18); box-shadow: 0 0 12px var(--green-glow); }
+.toolbar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+body.recruiter .toolbar button { border-color: #555; color: #aaa; background: rgba(255,255,255,.05); }
+body.recruiter .toolbar button:hover { background: rgba(255,255,255,.1); box-shadow: none; }
+
+.status-bar { font-family: var(--mono); font-size: 10px; color: var(--green-dim); text-align: center; padding: 10px 16px 4px; letter-spacing: 1px; opacity: .6; position: relative; z-index: 1; margin-top: 42px; }
+body.recruiter .status-bar { color: #666; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 8px 20px 40px; position: relative; z-index: 1; }
+
+.header { margin-bottom: 16px; }
+.header h1 { font-family: var(--mono); font-size: 40px; font-weight: 800; color: var(--green); letter-spacing: -1px; line-height: 1.1; text-shadow: 0 0 30px var(--green-glow), 0 0 60px rgba(0,255,65,.12); }
+body.recruiter .header h1 { color: #e0e0e0; text-shadow: none; }
+.header .tagline { font-family: var(--mono); font-size: 12.5px; color: var(--blue); margin-top: 4px; letter-spacing: .5px; }
+body.recruiter .header .tagline { color: #888; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-family: var(--mono); font-size: 11px; }
+.contact-row a, .contact-row span { color: var(--green-dim); opacity: .85; }
+.contact-row a:hover { opacity: 1; color: var(--green); }
+.contact-row .sep { color: #333; }
+body.recruiter .contact-row a, body.recruiter .contact-row span { color: #999; }
+
+.columns { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+
+h2 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--green); border-bottom: 1px solid #1f1f1f; padding-bottom: 4px; margin-bottom: 10px; position: relative; }
+h2::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 50px; height: 1px; background: var(--green); box-shadow: 0 0 8px var(--green-glow); }
+body.recruiter h2 { color: #ccc; }
+body.recruiter h2::after { background: #555; box-shadow: none; }
+
+h2 .glitch-text { position: relative; display: inline-block; }
+h2 .glitch-text::before, h2 .glitch-text::after { content: attr(data-text); position: absolute; left:0; top:0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+h2:hover .glitch-text::before { animation: glitch1 .3s steps(2) 1; color: var(--blue); clip-path: inset(20% 0 40% 0); opacity: .8; }
+h2:hover .glitch-text::after { animation: glitch2 .3s steps(2) 1; color: #ff0040; clip-path: inset(60% 0 10% 0); opacity: .6; }
+@keyframes glitch1 { 0%{transform:translate(-2px,-1px)} 50%{transform:translate(2px,1px)} 100%{transform:translate(0)} }
+@keyframes glitch2 { 0%{transform:translate(2px,1px)} 50%{transform:translate(-2px,-1px)} 100%{transform:translate(0)} }
+
+.micro { font-family: var(--mono); font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase; padding: 1.5px 6px; border-radius: 2px; display: inline-block; margin-bottom: 3px; }
+.micro-green { color: var(--green); background: rgba(0,255,65,.08); border: 1px solid rgba(0,255,65,.15); }
+.micro-blue { color: var(--blue); background: rgba(0,180,216,.08); border: 1px solid rgba(0,180,216,.15); }
+body.recruiter .micro { background: rgba(255,255,255,.04); border-color: #333; color: #888; }
+
+.card { background: var(--card); border: 1px solid var(--card-border); border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.card:hover { transform: translateY(-2px); border-color: rgba(0,255,65,.25); box-shadow: 0 4px 20px rgba(0,255,65,.08); }
+body.recruiter .card:hover { border-color: #444; box-shadow: 0 2px 10px rgba(255,255,255,.04); transform: translateY(-1px); }
+.card .role-title { font-weight: 700; font-size: 13.5px; color: var(--text-bright); }
+.card .role-meta { font-family: var(--mono); font-size: 10.5px; color: #666; margin-top: 1px; }
+.card ul { margin-top: 6px; padding-left: 15px; }
+.card li { margin-bottom: 4px; font-size: 12px; line-height: 1.5; color: var(--text); }
+.card li strong { color: var(--text-bright); }
+
+.skills-section { position: sticky; top: 16px; }
+.skill-group { margin-bottom: 12px; }
+.skill-group h3 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green-dim); margin-bottom: 5px; opacity: .8; }
+body.recruiter .skill-group h3 { color: #888; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.skill-tag { font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; background: rgba(0,255,65,.06); border: 1px solid rgba(0,255,65,.12); border-radius: 3px; color: var(--text); transition: all .2s; }
+.skill-tag:hover { background: rgba(0,255,65,.12); border-color: rgba(0,255,65,.3); color: var(--green); }
+body.recruiter .skill-tag { background: rgba(255,255,255,.04); border-color: #2a2a2a; color: #aaa; }
+
+.summary-text { font-size: 12.5px; line-height: 1.55; color: var(--text); padding: 10px 14px; background: rgba(0,255,65,.03); border-left: 2px solid var(--green-dim); border-radius: 0 4px 4px 0; margin-bottom: 16px; }
+body.recruiter .summary-text { background: rgba(255,255,255,.02); border-left-color: #444; }
+
+.workflow-section { background: linear-gradient(135deg, rgba(0,255,65,.04), rgba(0,180,216,.04)); border: 1px solid rgba(0,255,65,.12); border-radius: 6px; padding: 14px 16px; margin-bottom: 0; }
+.workflow-section h3 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--green); margin-bottom: 10px; }
+.workflow-item { background: rgba(0,0,0,.4); border: 1px solid rgba(0,255,65,.08); border-radius: 4px; padding: 9px 11px; margin-bottom: 8px; }
+.workflow-item:last-child { margin-bottom: 0; }
+.workflow-item h4 { font-family: var(--mono); font-size: 10.5px; color: var(--blue); margin-bottom: 3px; letter-spacing: .5px; }
+.workflow-item p { font-size: 11.5px; line-height: 1.45; color: var(--text); }
+body.recruiter .workflow-section { background: rgba(255,255,255,.02); border-color: #2a2a2a; }
+body.recruiter .workflow-item { background: rgba(255,255,255,.02); border-color: #222; }
+body.recruiter .workflow-item h4 { color: #999; }
+body.recruiter .workflow-section h3 { color: #ccc; }
+
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.bottom-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 4px; padding: 12px 14px; }
+.bottom-card h3 { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green-dim); margin-bottom: 5px; }
+body.recruiter .bottom-card h3 { color: #888; }
+.bottom-card p, .bottom-card span { font-size: 12px; color: var(--text); }
+
+.bin-char { display: inline; transition: none; }
+.bin-char.active { color: var(--green); text-shadow: 0 0 8px var(--green-glow), 0 0 16px rgba(0,255,65,.2); font-family: var(--mono); font-weight: 700; }
+body.recruiter .bin-char.active { color: #aaa; text-shadow: none; font-weight: 400; }
+
+.ats-fallback { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .columns { grid-template-columns: 1fr; }
+  .skills-section { position: static; }
+  .header h1 { font-size: 28px; }
+  .bottom-grid { grid-template-columns: 1fr; }
+  .toolbar { top: 8px; right: 8px; }
+  .toolbar button { font-size: 10px; padding: 5px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rain { display: none !important; }
+  .card:hover { transform: none; }
+  h2 .glitch-text::before, h2 .glitch-text::after { animation: none !important; opacity: 0 !important; }
+  .bin-char.active { text-shadow: none; }
+}
+
+body.recruiter #rain { opacity: 0 !important; }
+
+@media print {
+  @page { size: A4; margin: 10mm 12mm; }
+  #rain, .toolbar, .status-bar { display: none !important; }
+  body { background: #fff !important; color: #222 !important; font-size: 8pt !important; line-height: 1.35 !important; }
+  .wrap { max-width: 100%; padding: 0; }
+  a { color: #1F4E79 !important; }
+  .header h1 { color: #1F4E79 !important; font-size: 20pt !important; text-shadow: none !important; }
+  .header .tagline { color: #555 !important; }
+  .contact-row a, .contact-row span { color: #444 !important; }
+  h2 { color: #1F4E79 !important; border-bottom-color: #ccc !important; font-size: 8.5pt !important; margin-bottom: 4pt; padding-bottom: 2pt; break-after: avoid; }
+  h2::after { background: #1F4E79 !important; box-shadow: none !important; }
+  h2 .glitch-text::before, h2 .glitch-text::after { display: none; }
+  .card, .bottom-card, .workflow-item { background: none !important; border: none !important; box-shadow: none !important; padding: 2pt 0 !important; margin-bottom: 3pt !important; break-inside: avoid; }
+  .workflow-section { background: none !important; border: none !important; padding: 0 !important; margin-bottom: 4pt !important; }
+  .card:hover { transform: none; }
+  .summary-text { background: none !important; border-left: 2px solid #1F4E79 !important; padding: 3pt 8pt !important; margin-bottom: 6pt; font-size: 8pt !important; }
+  .columns { display: grid; grid-template-columns: 195px 1fr; gap: 10pt; }
+  .skill-tag { background: none !important; border: 1px solid #ccc !important; color: #333 !important; font-size: 7pt !important; padding: 1pt 3pt !important; }
+  .skill-group h3 { color: #1F4E79 !important; }
+  .micro { border-color: #ccc !important; color: #1F4E79 !important; background: none !important; font-size: 7pt !important; }
+  .card .role-title { color: #111 !important; font-size: 8.5pt !important; }
+  .card .role-meta { color: #555 !important; }
+  .card li, .bottom-card p, .bottom-card span, .workflow-item p { color: #333 !important; font-size: 7.5pt !important; }
+  .card li strong { color: #111 !important; }
+  .bottom-grid { grid-template-columns: 1fr 1fr; gap: 6pt; }
+  .workflow-item h4 { color: #1F4E79 !important; font-size: 7pt !important; }
+  .workflow-section h3 { color: #1F4E79 !important; font-size: 7.5pt !important; }
+  .bottom-card h3 { color: #1F4E79 !important; }
+  .bin-char.active { color: inherit !important; text-shadow: none !important; font-weight: inherit !important; font-family: inherit !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<div class="toolbar" role="toolbar" aria-label="Display controls">
+  <button id="modeBtn" onclick="toggleMode()" aria-label="Toggle display mode">⬡ Recruiter Mode</button>
+  <button id="dlBtn" onclick="downloadPDF()" aria-label="Download resume as PDF">↓ Download</button>
+</div>
+
+<div class="status-bar" aria-hidden="true">▸ CONSTRUCT v2.1 // OPERATOR TERMINAL // SIGNAL: STRONG ▸</div>
+
+<main class="wrap">
+
+  <header class="header">
+    <h1>Hruturaj Selar</h1>
+    <div class="tagline">// Application Developer · AI Automation & Agentic Systems · Full-Stack Architect</div>
+    <nav class="contact-row" aria-label="Contact information">
+      <span>📍 Hyderabad, India</span>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="mailto:hrutuselar@gmail.com">hrutuselar@gmail.com</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <span>(+91) 97011 26508</span>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="https://hrutuselar.vercel.app" target="_blank" rel="noopener">hrutuselar.vercel.app</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="https://www.linkedin.com/in/hrutu-selar/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="https://github.com/DeathXide" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <section aria-label="Summary">
+    <h2><span class="glitch-text" data-text="// SYSTEM PROFILE">// System Profile</span></h2>
+    <div class="summary-text">
+      Application Developer (2+ yrs) shipping production systems across <strong>Python</strong> and <strong>C#/.NET</strong>, grounded in <strong>Clean/Onion/MVC</strong> architecture, CI/CD, and cloud delivery. Built AI-driven internal tools (RAG, search, automation) for support workflows; known for structured problem-solving, fast iteration, and reliable delivery. Practitioner of <strong>agentic AI-assisted development</strong> — orchestrating Claude Code, OpenAI Codex, and GitHub Copilot with domain-specific expert prompts for high-velocity, high-quality output.
+    </div>
+  </section>
+
+  <div class="columns">
+    <!-- LEFT: SKILLS + WORKFLOW -->
+    <aside class="skills-section" aria-label="Skills and tools">
+      <h2><span class="glitch-text" data-text="// LOADOUT">// Loadout</span></h2>
+
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">Java</span><span class="skill-tag">JavaScript</span><span class="skill-tag">C++</span><span class="skill-tag">C#</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Solidity</span><span class="skill-tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">FastAPI</span><span class="skill-tag">Blazor</span><span class="skill-tag">React.js</span><span class="skill-tag">.NET</span><span class="skill-tag">Node.js</span><span class="skill-tag">Next.js</span><span class="skill-tag">Express</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Database / Tools</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span><span class="skill-tag">Cosmos DB</span><span class="skill-tag">MySQL</span><span class="skill-tag">Prisma</span><span class="skill-tag">Git/GitHub</span><span class="skill-tag">Postman</span><span class="skill-tag">Figma</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Cloud & DevOps</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure AI Services</span><span class="skill-tag">Azure Search</span><span class="skill-tag">App Services</span><span class="skill-tag">CI/CD Pipelines</span><span class="skill-tag">AWS SDK</span><span class="skill-tag">YAML</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI & Automation 🤖</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure AI Foundry</span><span class="skill-tag">OpenAI Assistants</span><span class="skill-tag">RAG</span><span class="skill-tag">Semantic Kernel</span><span class="skill-tag">LangChain</span><span class="skill-tag">Copilot Studio</span>
+        </div>
+      </div>
+
+      <div style="margin-top:6px;">
+        <h2><span class="glitch-text" data-text="// DEV PROTOCOL">// Dev Protocol</span> ⚡</h2>
+        <div class="workflow-section">
+          <h3>Agentic Dev Workflow</h3>
+          <div class="workflow-item">
+            <h4>Multi-Agent Orchestration</h4>
+            <p>Runs <strong>Claude Code</strong> for architecture and planning, <strong>OpenAI Codex</strong> for autonomous implementation, and <strong>GitHub Copilot</strong> for real-time inline completions — each agent assigned by strength.</p>
+          </div>
+          <div class="workflow-item">
+            <h4>Expert Prompt Routing</h4>
+            <p>Maintains domain-specific <strong>expert system prompts</strong> (e.g. "Senior .NET Architect", "RAG Pipeline Engineer", "React Perf Lead") — switching context per task for specialized, high-precision output.</p>
+          </div>
+          <div class="workflow-item">
+            <h4>Spec → Agent → Review</h4>
+            <p>Writes specs/pseudocode first, delegates to agents for implementation, reviews diff + tests — human oversight stays tight while throughput multiplies.</p>
+          </div>
+          <div class="workflow-item">
+            <h4>Impact</h4>
+            <p>Ships features that would take days in <strong>hours</strong> — faster iteration, consistent architecture, and production-grade code quality across every project.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: EXPERIENCE + PROJECTS -->
+    <div>
+      <section aria-label="Experience">
+        <h2><span class="glitch-text" data-text="// EXPERIENCE LOG">// Experience Log</span></h2>
+
+        <div class="card">
+          <span class="micro micro-green">OPERATOR</span>
+          <div class="role-title">Contractor — Application Developer CRM</div>
+          <div class="role-meta">Commscope · Hyderabad, India · Jan 2025 – Present</div>
+          <ul>
+            <li><span class="micro micro-blue">reloaded</span> Engineered an <strong>AI-powered TAC bot</strong> using Azure AI Services + RAG — reduced customer inquiry handling time by <strong>10 min</strong>, boosted response accuracy <strong>30%</strong>, saved <strong>15%</strong> in ops costs.</li>
+            <li><span class="micro micro-green">the one</span> Implemented a <strong>layered AI memory architecture</strong>: session-level short-term memory for multi-turn context retention, user preference memory for personalized routing, and retrieval-backed long-term memory pulling from vectorized case history. This three-tier hierarchy eliminated context loss across sessions and drove recommendation accuracy to <strong>~85%</strong> by grounding responses in both real-time interaction and historical evidence.</li>
+            <li><span class="micro micro-blue">construct</span> Architected a <strong>GPT-based tagging solution</strong> emulating TAC decision logic — automated product metadata population, cutting manual input by <strong>90%</strong>.</li>
+            <li><span class="micro micro-green">zion</span> Developed an <strong>Azure AI Search assistant</strong> indexing KBs, SharePoint, PDFs, Excel — reduced internal lookup times by <strong>75%</strong>.</li>
+            <li><span class="micro micro-blue">sentinel</span> Automated data extraction from varied PDF templates via <strong>AI parsing + SAP integration</strong> — eliminated manual entry, <strong>3× throughput</strong>, zero entry errors.</li>
+            <li><span class="micro micro-green">operator</span> Launched an <strong>HR Q&A assistant</strong> using vectorized document retrieval — self-service policy access, HR ticket volume down <strong>40%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="micro micro-blue">BULLET-TIME</span>
+          <div class="role-title">Contractor at Commscope — Application Developer WEB</div>
+          <div class="role-meta">Klaus IT · Hyderabad, India · Apr 2024 – Dec 2024</div>
+          <ul>
+            <li>Designed data-viz dashboards + compliance tools with <strong>React, Blazor, C#, ASP.NET MVC</strong> + Syncfusion — stakeholder decision efficiency up <strong>50%</strong>.</li>
+            <li>Gained strong hands-on experience with <strong>Azure cloud services</strong>, optimizing app configurations and infrastructure automation.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="micro micro-green">SYSTEM UPGRADE</span>
+          <div class="role-title">Full Stack Developer</div>
+          <div class="role-meta">United Tech Lab · Remote, India · Aug 2023 – Apr 2024</div>
+          <ul>
+            <li>Architected a full-stack app (<strong>Next.js 13, Prisma, MongoDB</strong>) with secure auth + real-time billing/attendance automation — data efficiency up <strong>30%</strong>, manual effort down <strong>80%</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-label="Projects" style="margin-top:4px;">
+        <h2><span class="glitch-text" data-text="// SIDE QUESTS">// Side Quests</span> 🚀</h2>
+        <div class="card">
+          <span class="micro micro-blue">construct</span>
+          <div class="role-title">AWS Management Application</div>
+          <ul>
+            <li>Built real-time AWS account provisioning with <strong>Python + AWS SDK</strong> — end-to-end temp account creation + credential delivery in under <strong>10 seconds</strong>.</li>
+            <li>Integrated <strong>Web3 payments via WalletConnect</strong> — decentralized payments and top-ups without traditional financial data.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="micro micro-green">reloaded outcome</span>
+          <div class="role-title">Zonify Spaces (Freelance)</div>
+          <ul>
+            <li>Built a responsive site with <strong>Next.js 13</strong> + Locomotive Scroll — <strong>35%</strong> higher interaction, <strong>20%</strong> conversion lift.</li>
+            <li>Implemented an AI chatbot (<strong>Flowise, Voiceflow, OpenAI API</strong>) — response time improved <strong>30%</strong>, resolved queries up <strong>40%</strong>, automated lead capture.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section aria-label="Education and Certifications" style="margin-top: 12px;">
+    <h2><span class="glitch-text" data-text="// CREDENTIALS">// Credentials</span></h2>
+    <div class="bottom-grid">
+      <div class="bottom-card">
+        <h3>Education 🎓</h3>
+        <p><strong>B.E. Information Technology</strong></p>
+        <span>MVSR Engineering College, Hyderabad, Telangana · 2019 – 2023</span>
+      </div>
+      <div class="bottom-card">
+        <h3>Certifications</h3>
+        <p>Salesforce Internship Certificate · Cisco Internship Certificate · NPTEL Python Certificate</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ATS FALLBACK -->
+<div class="ats-fallback" aria-label="Plain text resume for ATS systems">
+Hruturaj Selar | Hyderabad, India | hrutuselar@gmail.com | (+91) 97011 26508 | hrutuselar.vercel.app | LinkedIn: linkedin.com/in/hrutu-selar | GitHub: github.com/DeathXide
+
+SUMMARY: Application Developer (2+ years) shipping production systems across Python and C#/.NET, grounded in Clean/Onion/MVC architecture, CI/CD, and cloud delivery. Built AI-driven internal tools (RAG, search, automation) for support workflows. Practitioner of agentic AI-assisted development orchestrating Claude Code, OpenAI Codex, and GitHub Copilot with domain-specific expert prompts.
+
+SKILLS: Python, Java, JavaScript, C++, C#, TypeScript, Solidity, HTML/CSS, FastAPI, Blazor, React.js, .NET Frameworks, Node.js, Next.js, Express, MongoDB, Cosmos DB, MySQL, Prisma, Git/GitHub, Postman, Figma, Tailwind CSS, Bootstrap, Azure AI Services, Azure Search, App Services, CI/CD Pipelines, AWS SDK, YAML, Azure AI Foundry, OpenAI Assistants, RAG, Semantic Kernel, LangChain, Copilot Studio.
+
+AGENTIC DEVELOPMENT WORKFLOW: Orchestrates multi-agent development using Claude Code for architecture and planning, OpenAI Codex for autonomous implementation, and GitHub Copilot for real-time inline completions. Maintains domain-specific expert system prompts switching context per task for specialized output. Follows Spec to Agent to Review loop for human oversight with maximized throughput.
+
+EXPERIENCE:
+Commscope | Contractor - Application Developer CRM | Hyderabad, India | Jan 2025 - Present
+- Engineered AI-powered TAC bot using Azure AI Services and RAG, reducing inquiry handling time by 10 minutes, boosting response accuracy by 30%, saving 15% in operational costs.
+- Implemented layered AI memory architecture: session-level short-term memory, user preference memory, and retrieval-backed long-term memory from vectorized case history achieving ~85% accuracy.
+- Architected GPT-based tagging solution automating product metadata, cutting manual input by 90%.
+- Developed Azure AI Search assistant indexing structured/unstructured documentation, reducing internal lookup times by 75%.
+- Automated data extraction from PDF templates via AI parsing integrated with SAP, 3x throughput, zero entry errors.
+- Launched HR Q&A assistant using vectorized document retrieval, reducing HR ticket volume by 40%.
+
+Klaus IT (Contractor at Commscope) | Application Developer WEB | Hyderabad, India | Apr 2024 - Dec 2024
+- Designed data visualization dashboards and compliance tools using React, Blazor, C#, ASP.NET MVC and Syncfusion, elevating stakeholder decision-making efficiency by 50%.
+- Azure cloud services optimization for app configurations and infrastructure automation.
+
+United Tech Lab | Full Stack Developer | Remote, India | Aug 2023 - Apr 2024
+- Architected full-stack app (Next.js 13, Prisma, MongoDB) with secure auth and real-time billing/attendance automation, boosting data efficiency by 30% and reducing manual effort by 80%.
+
+PROJECTS:
+AWS Management Application: Built real-time AWS account provisioning system using Python + AWS SDK, credential delivery in under 10 seconds. Integrated Web3 payments via WalletConnect.
+Zonify Spaces (Freelance): Built responsive website with Next.js 13 + Locomotive Scroll, 35% higher interaction, 20% conversion boost. AI chatbot with Flowise, Voiceflow, OpenAI API, 30% faster response, 40% more resolved queries.
+
+EDUCATION: B.E. Information Technology, MVSR Engineering College, Hyderabad, Telangana, 2019-2023.
+CERTIFICATIONS: Salesforce Internship Certificate, Cisco Internship Certificate, NPTEL Python Certificate.
+</div>
+
+<script>
+(function(){var c=document.getElementById('rain'),ctx=c.getContext('2d'),cols,drops,chars='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF',fs=14,running=true;function resize(){c.width=window.innerWidth;c.height=window.innerHeight;cols=Math.floor(c.width/fs);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*-50}function draw(){if(!running)return requestAnimationFrame(draw);ctx.fillStyle='rgba(10,10,10,0.11)';ctx.fillRect(0,0,c.width,c.height);ctx.font=fs+'px monospace';for(var i=0;i<cols;i++){var ch=chars[Math.floor(Math.random()*chars.length)],x=i*fs,y=drops[i]*fs;ctx.fillStyle=Math.random()>.9?'#aaffaa':'#00ff41';ctx.globalAlpha=.45+Math.random()*.5;ctx.fillText(ch,x,y);ctx.globalAlpha=1;if(y>c.height&&Math.random()>.975)drops[i]=0;drops[i]+=.55+Math.random()*.45}requestAnimationFrame(draw)}var motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(motionOK){resize();window.addEventListener('resize',resize);draw()}window.rainPause=function(){running=false};window.rainResume=function(){if(motionOK){running=true;draw()}}})();
+
+(function(){var motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!motionOK)return;var targets=document.querySelectorAll('.summary-text, .card li, .skill-tag, .bottom-card p, .bottom-card span, .card .role-title, .workflow-item p');function getTextNodes(el){var nodes=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),node;while(node=walker.nextNode()){if(node.textContent.trim().length>2)nodes.push(node)}return nodes}var allTextNodes=[];targets.forEach(function(el){allTextNodes=allTextNodes.concat(getTextNodes(el))});function glitchBurst(){if(document.body.classList.contains('recruiter')){setTimeout(glitchBurst,600+Math.random()*1200);return}var burstSize=1+Math.floor(Math.random()*3);for(var b=0;b<burstSize;b++){(function(){var textNode=allTextNodes[Math.floor(Math.random()*allTextNodes.length)];if(!textNode||!textNode.parentNode)return;var text=textNode.textContent,letterIndices=[];for(var i=0;i<text.length;i++){if(/[a-zA-Z]/.test(text[i]))letterIndices.push(i)}if(letterIndices.length===0)return;var idx=letterIndices[Math.floor(Math.random()*letterIndices.length)],original=text[idx],replacement=Math.random()>.5?'1':'0';var before=document.createTextNode(text.substring(0,idx)),span=document.createElement('span');span.className='bin-char active';span.textContent=replacement;var after=document.createTextNode(text.substring(idx+1)),parent=textNode.parentNode;parent.insertBefore(before,textNode);parent.insertBefore(span,textNode);parent.insertBefore(after,textNode);parent.removeChild(textNode);var restoreMs=100+Math.random()*280;setTimeout(function(){var restored=document.createTextNode(before.textContent+original+after.textContent);if(before.parentNode)before.parentNode.removeChild(before);if(span.parentNode)span.parentNode.removeChild(span);if(after.parentNode){after.parentNode.insertBefore(restored,after);after.parentNode.removeChild(after)}var nodeIdx=allTextNodes.indexOf(textNode);if(nodeIdx>-1)allTextNodes[nodeIdx]=restored},restoreMs)})()}setTimeout(glitchBurst,200+Math.random()*900)}setTimeout(glitchBurst,1000)})();
+
+function toggleMode(){var body=document.body,btn=document.getElementById('modeBtn');body.classList.toggle('recruiter');if(body.classList.contains('recruiter')){btn.textContent='\u2B21 Matrix Mode';window.rainPause()}else{btn.textContent='\u2B21 Recruiter Mode';window.rainResume()}}
+function downloadPDF(){window.print()}
+</script>
+</body>
+</html>
